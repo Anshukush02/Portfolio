@@ -105,3 +105,27 @@ const tlObs = new IntersectionObserver(entries => {
 }, { threshold: 0.4 });
 
 tlObs.observe(timeline);
+// Skills cards: scroll karne par ek ek karke aate hain
+const skBox = document.querySelector('.sk-box');
+if (skBox) {
+  skBox.querySelectorAll('.sk-card').forEach((c, i) =>
+    c.style.setProperty('--d', i * 0.15 + 's'));
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) {
+      skBox.classList.add('show');
+      obs.disconnect();
+    }
+  }, { threshold: 0.25 }).observe(skBox);
+}
+
+// Har box ke cards scroll karne par ek ek karke aate hain
+document.querySelectorAll('.sk-box').forEach(box => {
+  box.querySelectorAll('.sk-card').forEach((c, i) =>
+    c.style.setProperty('--d', i * 0.15 + 's'));
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) {
+      box.classList.add('show');
+      obs.disconnect();
+    }
+  }, { threshold: 0.2 }).observe(box);
+});
