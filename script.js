@@ -129,3 +129,22 @@ document.querySelectorAll('.sk-box').forEach(box => {
     }
   }, { threshold: 0.2 }).observe(box);
 });
+
+// ===== Modern animations =====
+
+// 5. Card spotlight: mouse ki position card ko do
+document.querySelectorAll('.sk-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+
+
+// 7. Navbar: scroll par blur class lagao
+const navbarEl = document.querySelector('.navbar');
+addEventListener('scroll', () => {
+  navbarEl.classList.toggle('scrolled', scrollY > 20);
+}, { passive: true });
